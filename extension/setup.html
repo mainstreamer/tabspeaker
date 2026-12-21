@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up TabSpeaker</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main>
+    <h1>Set up TabSpeaker</h1>
+    <p class="tagline">Read It To Me: listen to any article in your tabs.</p>
+    <p class="lead">TabSpeaker speaks with a voice model that runs entirely on this
+      computer: pages you listen to never leave it. The model needs a one-time download, which
+      has started below. You can keep browsing while it finishes.</p>
+
+    <section id="done" class="done" role="status" hidden>
+      <div class="check" aria-hidden="true">✓</div>
+      <div>
+        <h2>All set! TabSpeaker is ready.</h2>
+        <p>You can close this tab now and use TabSpeaker on any page: open an article and click the
+          TabSpeaker icon in the toolbar, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</p>
+        <div class="row">
+          <button id="closeTab" class="primary">Close this tab</button>
+          <button id="sample2">▶ Hear a sample</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="q">
+      <h2 id="q">Voice quality</h2>
+      <div class="choices" role="radiogroup" aria-labelledby="q">
+        <label><input type="radio" name="dtype" value="fp32"> <span><b>Best</b> · 326 MB <em>recommended</em><br>
+          <small>The full model. On most computers also the fastest.</small></span></label>
+        <label><input type="radio" name="dtype" value="fp16"> <span><b>Good</b> · 163 MB<br>
+          <small>Half the download, nearly the same sound.</small></span></label>
+        <label><input type="radio" name="dtype" value="q8"> <span><b>Compact</b> · 92 MB<br>
+          <small>Smallest download. Slightly rougher, and slower on the CPU.</small></span></label>
+      </div>
+      <details>
+        <summary>Advanced: where the voice runs</summary>
+        <label class="row">Run on
+          <select id="device">
+            <option value="auto">Automatic (graphics card if the browser offers one, otherwise CPU)</option>
+            <option value="webgpu">Graphics card (WebGPU)</option>
+            <option value="wasm">CPU (WebAssembly)</option>
+          </select>
+        </label>
+      </details>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <h2>Status</h2>
+      <div class="bar" aria-hidden="true"><div id="bar"></div></div>
+      <p id="state">Starting…</p>
+      <p id="result" class="result" hidden></p>
+      <div class="row">
+        <button id="sample" class="primary" hidden>▶ Hear a sample</button>
+        <button id="retry" hidden>Try again</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How to use it</h2>
+      <ol>
+        <li>Pin the extension: click the puzzle icon in the toolbar, then the pin next to <b>TabSpeaker</b>.</li>
+        <li>Open an article and click the icon: the side panel opens and starts reading.
+          For another page, click the icon again. Chrome only lets the extension see the page you ask it to read.</li>
+        <li>Or right-click a page → <i>Read page aloud</i>, select text → <i>Read selection aloud</i>,
+          or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</li>
+        <li>In the panel: <kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> paragraph, click any sentence to jump.
+          Voice and speed are there too; quality and device are under ⚙.</li>
+      </ol>
+    </section>
+
+    <p class="contact">Questions or problems? <a href="mailto:tabspeaker@tldr.icu">tabspeaker@tldr.icu</a> ·
+      <a href="https://github.com/mainstreamer/tabspeaker" target="_blank" rel="noopener">GitHub</a></p>
+  </main>
+  <script src="kokoro-browser.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

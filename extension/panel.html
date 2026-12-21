@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TabSpeaker</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <div class="row">
+      <button id="readPage" class="primary" title="Read the main content of this tab (Alt+Shift+R)">Read page</button>
+      <button id="readSel" title="Read the text selected in this tab (Alt+Shift+S)">Selection</button>
+      <span class="grow"></span>
+      <button id="settingsBtn" class="icon" title="Settings" aria-label="Settings" aria-expanded="false">⚙</button>
+    </div>
+
+    <div class="row transport">
+      <button id="prev" class="icon" title="Previous paragraph (←)" aria-label="Previous paragraph">⏮</button>
+      <button id="play" class="icon play" title="Play / pause (Space)" aria-label="Play">▶</button>
+      <button id="next" class="icon" title="Next paragraph (→)" aria-label="Next paragraph">⏭</button>
+      <button id="stop" class="icon" title="Stop" aria-label="Stop">⏹</button>
+      <span class="grow"></span>
+      <label class="speed" title="Speech speed">
+        <input id="speed" type="range" min="0.7" max="1.8" step="0.05" aria-label="Speed">
+        <output id="speedOut">1.00×</output>
+      </label>
+    </div>
+
+    <div class="row">
+      <select id="voice" aria-label="Voice"></select>
+    </div>
+
+    <div id="settings" class="settings" hidden>
+      <div id="browserOpts" class="group">
+        <label>Run on
+          <select id="device">
+            <option value="auto">Automatic (GPU if the browser offers it)</option>
+            <option value="webgpu">GPU (WebGPU)</option>
+            <option value="wasm">CPU (WebAssembly)</option>
+          </select>
+        </label>
+        <label>Voice quality
+          <select id="dtype">
+            <option value="fp32">Best: full model, 326 MB download</option>
+            <option value="fp16">Good: half precision, 163 MB</option>
+            <option value="q8">Compact: 8-bit, 92 MB, slightly rougher</option>
+          </select>
+        </label>
+        <p id="engineInfo" class="hint"></p>
+        <button id="openSetup" type="button">Open the setup page</button>
+      </div>
+      <label class="check"><input id="readCode" type="checkbox"> Read code blocks aloud</label>
+      <label class="check" title="Off: the extension can only read a page after you click its icon, use the right-click menu or the shortcut on that page."><input id="allSites" type="checkbox"> Let the panel's Read buttons work on any page (access to all sites)</label>
+      <div class="row">
+        <button id="checkServer">Load model &amp; check</button>
+      </div>
+      <p class="hint">Feedback: <a href="mailto:tabspeaker@tldr.icu">tabspeaker@tldr.icu</a> · <a href="https://github.com/mainstreamer/tabspeaker" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="progress" class="progress" aria-hidden="true"><div></div></div>
+  </header>
+
+  <main id="doc">
+    <div class="empty">
+      <p>Open an article and click the extension icon in the toolbar,<br>or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</p>
+      <p class="hint">Chrome lets the extension see only the page you ask it to read, so after
+        opening another page, use the icon or shortcut again.</p>
+      <p id="setupNote" class="setup-note" hidden>The voice model isn't downloaded yet.
+        <a href="#" id="setupLink">Set it up now</a>, or just press Read page and it downloads first.</p>
+      <p class="hint">Space play/pause · ← → paragraph · click any sentence to jump</p>
+    </div>
+  </main>
+
+  <script src="kokoro-browser.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
