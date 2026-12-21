@@ -21,7 +21,7 @@ in public. A privacy policy normally gives an email address for that.
 
 - [ ] Choose a license (MIT or Apache-2.0), add it as `LICENSE`, and name it in the README's
       License section (placeholder there).
-- [ ] Create the repo and push (`git status` must not list `engine/node_modules/` or `dist/`).
+- [ ] Create the repo and push (`git status` must not list `node_modules/` or `dist/`).
 - [ ] Host `store/privacy-policy.html` publicly (e.g. GitHub Pages from this repo); its URL is the
       store's privacy policy URL.
 
@@ -39,5 +39,5 @@ in public. A privacy policy normally gives an email address for that.
 
 ## Not yet tested
 
-- [ ] GPU (WebGPU) speed on a real graphics card: ⚙ → Run on → GPU, then *Load model & check*.
-      On Linux Chrome this may need `chrome://flags/#enable-unsafe-webgpu` and `#enable-vulkan`.
+- [ ] GPU (WebGPU) on graphics cards other than AMD Radeon Pro 5300M and Intel UHD 630:
+      ⚙ → Run on → GPU, then *Load model & check*. On Linux Chrome this may need `chrome://flags/#enable-unsafe-webgpu` and `#enable-vulkan`.

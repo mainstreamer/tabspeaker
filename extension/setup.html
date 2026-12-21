@@ -14,6 +14,10 @@
       computer: pages you listen to never leave it. The model needs a one-time download, which
       has started below. You can keep browsing while it finishes.</p>
 
+    <p id="fullModelNote" class="lead" hidden>The smaller voice qualities were removed: they were slower or
+      no faster than the full one, and sounded wrong on some graphics cards. TabSpeaker now needs the
+      full model, downloaded once. The old files have been deleted.</p>
+
     <section id="done" class="done" role="status" hidden>
       <div class="check" aria-hidden="true">✓</div>
       <div>
@@ -27,28 +31,6 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="q">
-      <h2 id="q">Voice quality</h2>
-      <div class="choices" role="radiogroup" aria-labelledby="q">
-        <label><input type="radio" name="dtype" value="fp32"> <span><b>Best</b> · 326 MB <em>recommended</em><br>
-          <small>The full model. On most computers also the fastest.</small></span></label>
-        <label><input type="radio" name="dtype" value="fp16"> <span><b>Good</b> · 163 MB<br>
-          <small>Half the download, nearly the same sound.</small></span></label>
-        <label><input type="radio" name="dtype" value="q8"> <span><b>Compact</b> · 92 MB<br>
-          <small>Smallest download. Slightly rougher, and slower on the CPU.</small></span></label>
-      </div>
-      <details>
-        <summary>Advanced: where the voice runs</summary>
-        <label class="row">Run on
-          <select id="device">
-            <option value="auto">Automatic (graphics card if the browser offers one, otherwise CPU)</option>
-            <option value="webgpu">Graphics card (WebGPU)</option>
-            <option value="wasm">CPU (WebAssembly)</option>
-          </select>
-        </label>
-      </details>
-    </section>
-
     <section class="card" aria-live="polite">
       <h2>Status</h2>
       <div class="bar" aria-hidden="true"><div id="bar"></div></div>
@@ -58,6 +40,16 @@
         <button id="sample" class="primary" hidden>▶ Hear a sample</button>
         <button id="retry" hidden>Try again</button>
       </div>
+      <details>
+        <summary>Advanced: where the voice runs</summary>
+        <label class="row">Run on
+          <select id="device">
+            <option value="auto">Automatic (graphics card if it works correctly, otherwise CPU)</option>
+            <option value="webgpu">Graphics card (WebGPU)</option>
+            <option value="wasm">CPU (WebAssembly)</option>
+          </select>
+        </label>
+      </details>
     </section>
 
     <section class="card">
@@ -69,14 +61,13 @@
         <li>Or right-click a page → <i>Read page aloud</i>, select text → <i>Read selection aloud</i>,
           or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</li>
         <li>In the panel: <kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> paragraph, click any sentence to jump.
-          Voice and speed are there too; quality and device are under ⚙.</li>
+          Voice and speed are there too; the device is under ⚙.</li>
       </ol>
     </section>
 
     <p class="contact">Questions or problems? <a href="mailto:tabspeaker@tldr.icu">tabspeaker@tldr.icu</a> ·
       <a href="https://github.com/mainstreamer/tabspeaker" target="_blank" rel="noopener">GitHub</a></p>
   </main>
-  <script src="kokoro-browser.js"></script>
-  <script src="setup.js"></script>
+  <script type="module" src="build/setup.js"></script>
 </body>
 </html>

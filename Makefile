@@ -4,16 +4,22 @@
 EXT         := extension
 
 .DEFAULT_GOAL := help
-.PHONY: help engine check zip chromium clean
+.PHONY: help install build test check zip chromium clean
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*## "}{printf "  \033[1m%-10s\033[0m %s\n", $$1, $$2}'
 
-engine: ## Rebuild the voice engine (extension/vendor/kokoro/) from engine/ (needs npm)
-	cd engine && npm ci --no-audit --no-fund && node build.mjs
+install: ## Install the build tools (needs npm)
+	npm ci --no-audit --no-fund
 
-check: ## Validate the manifest, referenced files and script syntax
-	node tools/check.mjs $(EXT)
+build: ## Compile src/ into extension/, ready to load into Chrome
+	npm run build
+
+test: ## Check the types and run the tests
+	npm run typecheck && npm test
+
+check: build ## Build, then validate the manifest, referenced files and script syntax
+	node scripts/check.mjs $(EXT)
 
 zip: check ## Package for the Chrome Web Store into dist/<name>-<version>.zip
 	@mkdir -p dist
@@ -21,10 +27,10 @@ zip: check ## Package for the Chrome Web Store into dist/<name>-<version>.zip
 	  rm -f $$out; (cd $(EXT) && zip -qr -X ../$$out . -x '.*'); \
 	  echo "$$out ($$(du -h $$out | cut -f1))"
 
-chromium: ## Launch Chromium with the extension in a throwaway profile
+chromium: build ## Launch Chromium with the extension in a throwaway profile
 	@profile=$$(mktemp -d); echo "profile: $$profile"; \
 	chromium-browser --user-data-dir="$$profile" --no-first-run \
 	  --disable-extensions-except="$(CURDIR)/$(EXT)" --load-extension="$(CURDIR)/$(EXT)"
 
-clean: ## Remove built packages
-	rm -rf dist
+clean: ## Remove built files (not the voice engine, which is kept in git)
+	rm -rf dist $(EXT)/build

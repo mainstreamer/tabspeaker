@@ -1,0 +1,28 @@
+{
+  "name": "tabspeaker",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write src test scripts",
+    "reference": "node scripts/make-reference.mjs"
+  },
+  "dependencies": {
+    "@mozilla/readability": "0.6.0",
+    "kokoro-js": "^1.2.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/jsdom": "^30.0.0",
+    "@webgpu/types": "^0.1.74",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12"
+  }
+}

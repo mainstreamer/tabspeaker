@@ -43,8 +43,7 @@ PRIVATE BY DESIGN
 • No accounts, no analytics, no tracking. Settings stay in your browser.
 
 FIRST RUN
-After installing, a setup page downloads the voice model once (about 330 MB at the best quality,
-92 MB for the compact one) and tests it on your computer. After that, reading starts in about
+After installing, a setup page downloads the voice model once (about 330 MB) and tests it on your computer. After that, reading starts in about
 two seconds, even offline.
 
 Requirements: a recent Chrome, Edge or Brave on a desktop computer. Reading speed depends on

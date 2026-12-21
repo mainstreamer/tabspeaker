@@ -1,1 +1,4 @@
+node_modules/
 dist/
+# Compiled from src/ by `npm run build`. The voice engine in extension/vendor/kokoro/ is kept in git.
+extension/build/

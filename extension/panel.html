@@ -34,16 +34,9 @@
       <div id="browserOpts" class="group">
         <label>Run on
           <select id="device">
-            <option value="auto">Automatic (GPU if the browser offers it)</option>
+            <option value="auto">Automatic (GPU if it works correctly)</option>
             <option value="webgpu">GPU (WebGPU)</option>
             <option value="wasm">CPU (WebAssembly)</option>
-          </select>
-        </label>
-        <label>Voice quality
-          <select id="dtype">
-            <option value="fp32">Best: full model, 326 MB download</option>
-            <option value="fp16">Good: half precision, 163 MB</option>
-            <option value="q8">Compact: 8-bit, 92 MB, slightly rougher</option>
           </select>
         </label>
         <p id="engineInfo" class="hint"></p>
@@ -52,13 +45,13 @@
       <label class="check"><input id="readCode" type="checkbox"> Read code blocks aloud</label>
       <label class="check" title="Off: the extension can only read a page after you click its icon, use the right-click menu or the shortcut on that page."><input id="allSites" type="checkbox"> Let the panel's Read buttons work on any page (access to all sites)</label>
       <div class="row">
-        <button id="checkServer">Load model &amp; check</button>
+        <button id="checkEngine">Load model &amp; check</button>
       </div>
       <p class="hint">Feedback: <a href="mailto:tabspeaker@tldr.icu">tabspeaker@tldr.icu</a> · <a href="https://github.com/mainstreamer/tabspeaker" target="_blank" rel="noopener">GitHub</a></p>
     </div>
 
     <div id="status" class="status" role="status" aria-live="polite"></div>
-    <div id="progress" class="progress" aria-hidden="true"><div></div></div>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
   </header>
 
   <main id="doc">
@@ -72,7 +65,6 @@
     </div>
   </main>
 
-  <script src="kokoro-browser.js"></script>
-  <script src="panel.js"></script>
+  <script type="module" src="build/panel.js"></script>
 </body>
 </html>

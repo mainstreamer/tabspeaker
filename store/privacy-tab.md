@@ -21,7 +21,7 @@ The player (play / pause, speed, voice, the article text with the current word h
 shown in Chrome's side panel next to the page.
 
 **storage**
-Saves the user's settings (voice, speed, quality, device) and whether the voice model has been
+Saves the user's settings (voice, speed, device) and whether the voice model has been
 downloaded, locally in the browser.
 
 **contextMenus**

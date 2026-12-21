@@ -14,7 +14,7 @@
     "contextMenus"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "build/background.js"
   },
   "action": {
     "default_title": "TabSpeaker: read this page aloud",
